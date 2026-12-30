@@ -1,3 +1,4 @@
+import { requireCompletedMfa } from "../_shared/mfa.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -12,6 +13,9 @@ serve(async (req) => {
   }
 
   try {
+    const mfaDenied = await requireCompletedMfa(req, corsHeaders);
+    if (mfaDenied) return mfaDenied;
+
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Missing authorization" }), {

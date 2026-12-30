@@ -1,3 +1,4 @@
+import { requireCompletedMfa } from "../_shared/mfa.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -212,6 +213,9 @@ serve(async (req) => {
   const supabaseKey = Deno.env.get("SUPABASE_ANON_KEY")!;
 
   try {
+    const mfaDenied = await requireCompletedMfa(req, corsHeaders);
+    if (mfaDenied) return mfaDenied;
+
     // ── Auth ──
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) {

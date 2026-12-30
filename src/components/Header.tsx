@@ -155,7 +155,7 @@ export function Header({ onNewChat }: HeaderProps = {}) {
         {user && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="gap-2 px-2">
+              <Button variant="ghost" className="gap-2 px-2" aria-label="Account menu">
                 <Avatar className="h-8 w-8">
                   <AvatarFallback className="bg-primary/10 text-primary text-sm">
                     {getInitials()}
@@ -177,6 +177,10 @@ export function Header({ onNewChat }: HeaderProps = {}) {
                 </p>
               </div>
               <DropdownMenuSeparator />
+              <DropdownMenuItem className="gap-2" onClick={() => navigate("/security")} >
+                <Shield className="h-4 w-4" />
+                Account security
+              </DropdownMenuItem>
               <DropdownMenuItem className="gap-2">
                 <User className="h-4 w-4" />
                 Profile

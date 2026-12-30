@@ -1,3 +1,4 @@
+import { requireCompletedMfa } from "../_shared/mfa.ts";
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 
 interface Row {
@@ -15,6 +16,9 @@ Deno.serve(async (req) => {
   }
 
   try {
+    const mfaDenied = await requireCompletedMfa(req, corsHeaders);
+    if (mfaDenied) return mfaDenied;
+
     const { question, rows = [], stats = {}, history = [] } = await req.json() as {
       question: string
       rows: Row[]

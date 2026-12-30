@@ -7,6 +7,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import Index from "./pages/Index";
 import Auth from "./pages/Auth";
+import TwoFactor from "./pages/TwoFactor";
 import ResetPassword from "./pages/ResetPassword";
 import AdminChatbot from "./pages/AdminChatbot";
 import Chat from "./pages/Chat";
@@ -26,6 +27,8 @@ const App = () => (
       <BrowserRouter>
         <AuthProvider>
           <Routes>
+            <Route path="/verify-2fa" element={<TwoFactor />} />
+            <Route path="/security" element={<ProtectedRoute><TwoFactor setup /></ProtectedRoute>} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route

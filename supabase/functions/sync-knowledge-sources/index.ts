@@ -1,6 +1,7 @@
+import { requireCompletedMfa } from "../_shared/mfa.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import * as XLSX from "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs";
+import * as XLSX from "npm:@e965/xlsx@0.20.3";
 // NOTE: the knowledge-ingest helpers are INLINED at the bottom of this file
 // (previously ../_shared/ingest.ts). Lovable's function deploy does not bundle
 // the _shared folder, so importing from it made this function fail to deploy
@@ -44,7 +45,11 @@ serve(async (req) => {
     } else if (authHeader) {
       const userClient = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authHeader } } });
       const { data: { user } } = await userClient.auth.getUser();
-      if (user) authorized = true; // manual trigger from the admin UI
+      if (user) {
+        const mfaDenied = await requireCompletedMfa(req, corsHeaders);
+        if (mfaDenied) return mfaDenied;
+        authorized = true;
+      } // manual trigger from the admin UI
     }
     if (!authorized) {
       return json({ error: "Unauthorized" }, 401);
