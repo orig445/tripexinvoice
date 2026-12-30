@@ -1,3 +1,3 @@
 # Current Tasks
 
-- [ ] Diagnose the "Failed to fetch" sign-in/sign-up failure and verify password reset on the published site.
+- [ ] Restore sign-in service availability: Lovable Cloud auth and data endpoints are unreachable; restart was declined. Waiting on service recovery or approval to restart. The published password reset page and login link were verified in the browser.
