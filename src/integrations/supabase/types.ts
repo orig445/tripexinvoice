@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.1"
   }
   public: {
     Tables: {
@@ -31,6 +31,7 @@ export type Database = {
           user_types: string[]
           votes: number
         }
+        ComputedFields: never
         Insert: {
           answer: string
           audience?: string
@@ -83,6 +84,7 @@ export type Database = {
           role: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -120,6 +122,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -152,6 +155,7 @@ export type Database = {
           updated_at: string
           welcome_message: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bot_name?: string
@@ -189,6 +193,7 @@ export type Database = {
           session_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: Json | null
@@ -225,6 +230,7 @@ export type Database = {
           original_value: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           context?: string | null
           corrected_value: string
@@ -272,6 +278,7 @@ export type Database = {
           vendor_name: string | null
           vendor_phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string | null
@@ -335,13 +342,14 @@ export type Database = {
           id: string
           tsv: unknown
         }
+        ComputedFields: never
         Insert: {
           chunk_index?: number
           content: string
           created_at?: string
           document_id: string
           id?: string
-          tsv?: unknown
+          tsv?: never
         }
         Update: {
           chunk_index?: number
@@ -349,7 +357,7 @@ export type Database = {
           created_at?: string
           document_id?: string
           id?: string
-          tsv?: unknown
+          tsv?: never
         }
         Relationships: [
           {
@@ -377,6 +385,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           audience?: string
           created_at?: string
@@ -417,6 +426,7 @@ export type Database = {
           name: string
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -444,6 +454,7 @@ export type Database = {
           source_count: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           confidence?: number
           country?: string | null
@@ -471,7 +482,7 @@ export type Database = {
           corrections: Json | null
           country: string | null
           created_at: string
-          extracted_data: Json
+          extracted_data: NonNullable<Json>
           id: string
           image_hash: string | null
           is_correct: boolean | null
@@ -479,11 +490,12 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           corrections?: Json | null
           country?: string | null
           created_at?: string
-          extracted_data?: Json
+          extracted_data?: NonNullable<Json>
           id?: string
           image_hash?: string | null
           is_correct?: boolean | null
@@ -495,7 +507,7 @@ export type Database = {
           corrections?: Json | null
           country?: string | null
           created_at?: string
-          extracted_data?: Json
+          extracted_data?: NonNullable<Json>
           id?: string
           image_hash?: string | null
           is_correct?: boolean | null
@@ -515,6 +527,7 @@ export type Database = {
           signature: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           enabled?: boolean
           folder?: string
@@ -550,6 +563,7 @@ export type Database = {
           status: string
           subject: string | null
         }
+        ComputedFields: never
         Insert: {
           body_preview?: string | null
           conversation_id?: string | null
@@ -589,6 +603,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -614,6 +629,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -637,6 +653,7 @@ export type Database = {
           role: string
           sender_name: string | null
         }
+        ComputedFields: never
         Insert: {
           chat_id: string
           content: string
